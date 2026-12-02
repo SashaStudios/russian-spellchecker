@@ -6,7 +6,7 @@ from collections import Counter
 from .models import CorrectionRequest
 from transformers import T5Tokenizer, T5ForConditionalGeneration
 
-# Загрузка модели и токенизатора
+# Токенизатор и веса берутся из одного каталога: одинаковый словарь нужен и при кодировании, и при восстановлении текста.
 tokenizer = T5Tokenizer.from_pretrained(os.environ.get("SPELL_MODEL", "model"))  # Укажите путь к tokenizer.json и spiece.model
 model = T5ForConditionalGeneration.from_pretrained(os.environ.get("SPELL_MODEL", "model"))  # Укажите путь к model.safetensors или pytorch_model.bin
 
@@ -37,7 +37,7 @@ def index(request):
     return render(request, 'main/index.html', {'input_text': input_text, 'output_text': output_text})
 
 
-# Функция для подсветки ошибок в исправленном тексте
+# Здесь сравнение позиционное. Вставка слова может сместить подсветку следующих слов.
 def highlight_errors(original_text, corrected_text):
     original_words = original_text.split()
     corrected_words = corrected_text.split()
@@ -46,7 +46,7 @@ def highlight_errors(original_text, corrected_text):
 
     for orig_word, corr_word in zip(original_words, corrected_words):
         if orig_word != corr_word:
-            # Подсвечиваем ошибки красным цветом
+            # Шаблон выводит разметку подсветки. Экранируем текст модели, чтобы символы < и > остались текстом.
             highlighted_text.append(f'<span style="color: red;">{escape(corr_word)}</span>')
         else:
             highlighted_text.append(escape(corr_word))
