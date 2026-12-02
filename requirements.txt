@@ -1,0 +1,8 @@
+Django>=4.2,<5
+transformers>=4.35,<5
+torch
+sentencepiece
+protobuf
+datasets
+pandas
+accelerate

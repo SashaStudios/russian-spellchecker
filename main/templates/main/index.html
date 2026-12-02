@@ -1,0 +1,118 @@
+{% extends 'main/base.html' %}
+{% load static %}
+{% block title %}
+Главная страница
+{% endblock %}
+
+{% block content %}
+    <style>
+        h1 {
+            margin-bottom: 40px; /* Увеличенный отступ под заголовком */
+        }
+
+        .form-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 30px; /* Увеличенное расстояние между полями */
+            margin-bottom: 20px;
+        }
+
+        .form-container textarea {
+            width: 100%; /* Одинаковая ширина для обоих полей */
+            min-height: 200px;
+            resize: none;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            font-size: 16px;
+            line-height: 1.5;
+            background-color: white; /* Добавляем белый фон, как у обычного textarea */
+            color: black; /* Цвет текста для нормального отображения */
+            transition: border-color 0.3s ease; /* Плавный переход цвета рамки */
+        }
+
+        .form-container textarea:focus {
+            border-color: #3498db; /* Голубая рамка при фокусе */
+            outline: none; /* Убираем стандартный обвод */
+        }
+
+        .form-container div.corrected-text {
+            width: 100%;
+            min-height: 200px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            font-size: 16px;
+            line-height: 1.5;
+            background-color: white; /* Белый фон для исправленного текста */
+            color: black; /* Цвет текста */
+            white-space: pre-wrap; /* Сохранение переносов строк */
+            transition: border-color 0.3s ease; /* Плавный переход цвета рамки */
+        }
+
+        .form-container div.corrected-text:focus {
+            border-color: #3498db; /* Голубая рамка при фокусе */
+            outline: none; /* Убираем стандартный обвод */
+        }
+
+        .form-group button {
+            display: inline-block;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 25px;
+            background-color: #1C212E;
+            color: #fff;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: background-color 0.3s ease;
+        }
+
+        .form-group button:hover {
+            background-color: #3498db;
+        }
+
+        /* Обёртка формы */
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-width: 100%;
+        }
+
+        .input-container, .output-container {
+            flex: 1; /* Одинаковая ширина для обоих контейнеров */
+        }
+    </style>
+
+    <h1>Проверка текста</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+        <div class="form-container">
+            <div class="input-container">
+                <label for="input_text">Введите ваш текст:</label>
+                <textarea id="input_text" name="input_text" required oninput="autoExpand(this)">{{ input_text }}</textarea>
+            </div>
+
+            <div class="output-container">
+                <label for="output_text">Исправленный текст:</label>
+                <!-- Используем div вместо textarea для отображения исправленного текста с подсветкой ошибок -->
+                <div id="output_text" class="corrected-text" tabindex="0">{{ output_text|safe }}</div>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <button type="submit">Проверить текст</button>
+        </div>
+    </form>
+
+    <script>
+        // Функция для автоматического расширения текстового поля
+        function autoExpand(field) {
+            field.style.height = 'auto';
+            field.style.height = (field.scrollHeight) + 'px';
+        }
+    </script>
+{% endblock %}

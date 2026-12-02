@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+*.db
+*.sqlite3
+local.properties
+.gradle/
+build/
+*.pkl
+*.pt
+model/
+logs/
